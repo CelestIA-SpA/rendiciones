@@ -434,7 +434,8 @@ function parseReceipt(text){
   r.concept=classify(T,r.vendor);r.options=topRules(T);
   return r;
 }
-function scores(T){const sc={};for(const [c,kw] of RULES)for(const k of kw)if(T.includes(k)){sc[c]=(sc[c]||0)+(k.length>5?2:1)}return sc}
+const STRONG=['Pernos','Herramientas','Cables','Filamento','Confort','Combustible','Estacionamiento','Peaje'];
+function scores(T){const sc={};for(const [c,kw] of RULES)for(const k of kw)if(T.includes(k)){sc[c]=(sc[c]||0)+(k.length>5?2:1)*(STRONG.includes(c)?2:1)}return sc}
 function topRules(T){return Object.entries(scores(T)).sort((a,b)=>b[1]-a[1]).slice(0,3).map(e=>e[0])}
 function classify(T,vendor){
   const v=norm(vendor);if(v){const hit=S.recs.filter(r=>r.vendor&&norm(r.vendor)===v).sort((a,b)=>(b.createdAt||0)-(a.createdAt||0))[0];if(hit)return hit.concept}
